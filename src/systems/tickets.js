@@ -31,11 +31,12 @@ module.exports = {
 
     if (!channel) return;
 
-    // Prüfen, ob das Panel bereits vorhanden ist
     const messages = await channel.messages.fetch({ limit: 20 });
+
     const existing = messages.find(
-      message => message.author.id === client.user.id &&
-      message.embeds[0]?.title === "🎫 Ostlifecity Tickets"
+      message =>
+        message.author.id === client.user.id &&
+        message.embeds[0]?.title === "🎫 Ostlifecity Tickets"
     );
 
     if (existing) return;
@@ -88,7 +89,9 @@ module.exports = {
 
           const existingTicket = interaction.guild.channels.cache.find(
             channel =>
-              channel.topic?.includes(`ticketOwner:${interaction.user.id}`)
+              channel.topic?.includes(
+                `ticketOwner:${interaction.user.id}`
+              )
           );
 
           if (existingTicket) {
@@ -123,9 +126,10 @@ module.exports = {
             }
           ];
 
-          if (config.roles.staff) {
+          // Supporter-Rolle bekommt Zugriff auf Tickets
+          if (config.roles.supporter) {
             permissionOverwrites.push({
-              id: config.roles.staff,
+              id: config.roles.supporter,
               allow: [
                 PermissionFlagsBits.ViewChannel,
                 PermissionFlagsBits.SendMessages,
@@ -157,7 +161,8 @@ module.exports = {
             )
             .setFooter({
               text: `${config.serverName} • Hostet by ${config.hostedBy}`,
-              iconURL: interaction.guild.iconURL({ size: 256 }) || undefined
+              iconURL:
+                interaction.guild.iconURL({ size: 256 }) || undefined
             })
             .setTimestamp();
 
@@ -247,7 +252,8 @@ module.exports = {
 
         if (interaction.isRepliable() && !interaction.replied) {
           await interaction.reply({
-            content: "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+            content:
+              "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.",
             ephemeral: true
           }).catch(() => {});
         }
@@ -255,4 +261,3 @@ module.exports = {
     });
   }
 };
-
